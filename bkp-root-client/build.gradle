@@ -1,0 +1,44 @@
+apply from: "${serverCodeUrl}querydsl.gradle?raw"
+apply from: "${serverCodeUrl}test.gradle?raw"
+
+dependencies {
+    api project(":bkp-root-vo")
+
+    /************** LOMBOK ************/
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    /************** LIBS KRUGER ************/
+    implementation("ec.com.kruger:fwk-utilitario-spring-orm-v2")
+    implementation("ec.com.kruger:fwk-utilitario-security-sso-spring-boot-3")
+    implementation("ec.com.kruger:fwk-utilitario-spring-service-v2")
+    
+    implementation("ec.com.kruger:fwk-ss-api-v2")
+    
+    implementation("ec.com.kruger:fwk-security-client-v4")
+    implementation 'ec.com.kruger:fwk-log-util-v2'
+    implementation("ec.com.kruger:fwk-utilitario-security-sso-spring-boot-3")
+    implementation("ec.com.kruger:fwk-utilitario-sso-keycloak-v2")
+
+    /********** LIBS SPRING BOOT *************/
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.data:spring-data-commons'
+
+    /******* LIBS EXTERNAS **************/
+    implementation('org.hibernate.orm:hibernate-core')
+    implementation 'commons-beanutils:commons-beanutils'
+    implementation 'com.fasterxml.jackson.core:jackson-core'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    /************** JAKARTA ************/
+    implementation 'jakarta.persistence:jakarta.persistence-api'
+
+    //-------------------------TESTS-------------------------
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+
+    testImplementation 'org.springframework:spring-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'net.datafaker:datafaker'
+    testImplementation 'ec.com.kruger:fwk-utilitario-spring-boot-test-v2'
+}

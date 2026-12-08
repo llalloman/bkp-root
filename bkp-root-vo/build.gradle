@@ -1,0 +1,25 @@
+//Script contain plugin to generate q classes, it added lombok dependencies.
+apply from: "${serverCodeUrl}querydsl.gradle?raw"
+apply from: "${serverCodeUrl}test.gradle?raw"
+
+dependencies {
+
+    /************** LOMBOK ************/
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    /************** LIBS KRUGER ************/
+    implementation("ec.com.kruger:fwk-utilitario-spring-orm-v2")
+    implementation("ec.com.kruger:fwk-utilitario-validation-v2")
+
+    /****** LIBS EXTERNAL ****************/
+    implementation 'jakarta.validation:jakarta.validation-api'
+    implementation("com.fasterxml.jackson.core:jackson-core")
+    implementation('com.fasterxml.jackson.core:jackson-annotations')
+    implementation('com.fasterxml.jackson.core:jackson-databind')
+
+    //-------------------------TESTS-------------------------
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+}

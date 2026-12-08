@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+    <persistence-unit name="ssbkpt-bootstrap" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>ec.com.smx.bkp.common.entity.BookingAuditableEntity</class>
+        <class>ec.com.smx.bkp.country.entity.CountryEntity</class>
+        <class>ec.com.smx.bkp.enterprise.entity.EnterpriseEntity</class>
+        <class>ec.com.smx.bkp.region.entity.RegionEntity</class>
+        <class>ec.com.smx.bkp.city.entity.CityEntity</class>
+        <class>ec.com.smx.bkp.format.entity.FormatEntity</class>
+        <class>ec.com.smx.bkp.user.entity.UserEntity</class>
+        <class>ec.com.smx.bkp.role.entity.RoleEntity</class>
+        <class>ec.com.smx.bkp.establishment.entity.EstablishmentEntity</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+    </persistence-unit>
+</persistence>

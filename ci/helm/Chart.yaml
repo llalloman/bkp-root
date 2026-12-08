@@ -1,0 +1,37 @@
+apiVersion: v2
+name: bkp-root-services
+description: A Helm chart for Kubernetes at bkp root services
+
+maintainers:
+  - name: cf
+    email: cf@ec.krugercorp.com
+
+annotations:
+  lifecycle.cattle.io/create.helm-controller_c-wbskn: true
+
+keywords:
+  - spring-boot
+# A chart can be either an 'application' or a 'library' chart.
+#
+# Application charts are a collection of templates that can be packaged into versioned archives
+# to be deployed.
+#
+# Library charts provide useful utilities or functions for the chart developer. They're included as
+# a dependency of application charts to inject those utilities and functions into the rendering
+# pipeline. Library charts do not define any templates and therefore cannot be deployed.
+type: application
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+version: 1.0.0
+icon: https://bitbucket.org/corporacionfavorita/bkp-root-root/raw/HEAD/ci/helm/icon.png
+
+# This is the version number of the application being deployed. This version number should be
+# incremented each time you make changes to the application.
+appVersion: 1.0.0
+
+dependencies:
+  - name: deployment
+    version: 4.1.0
+    repository: https://cf1hlmnxs.cfavorita.net/repository/helm-main/
+    condition: deployment

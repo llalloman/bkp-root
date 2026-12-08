@@ -1,0 +1,7 @@
+rootProject.name = 'bkp-root-root'
+
+include 'bkp-root-services'
+include 'bkp-root-core'
+include 'bkp-root-client'
+include 'bkp-root-vo'
+

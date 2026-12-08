@@ -1,0 +1,18 @@
+FROM eclipse-temurin:25-jdk-alpine AS builder
+
+ENV TZ ${TZ}
+
+LABEL maintainer="cf <${mail}>"
+
+# Default to UTF-8 file.encoding
+ENV LANG C.UTF-8
+
+EXPOSE 8080
+
+WORKDIR /api
+
+COPY bkp-root-services/build/libs/*.jar /api/app.jar
+
+RUN ls /api/
+
+ENTRYPOINT exec java -jar app.jar

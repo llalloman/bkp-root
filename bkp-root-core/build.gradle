@@ -1,0 +1,69 @@
+apply from: "${serverCodeUrl}querydsl.gradle?raw"
+apply from: "${serverCodeUrl}test.gradle?raw"
+
+dependencies {
+    //-------------------------MODULES-----------------------
+    api project(":bkp-root-client")
+    api project(":bkp-root-vo")
+
+
+    /************** LOMBOK ************/
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    /************** LIBS KRUGER ************/
+    implementation("ec.com.kruger:fwk-utilitario-spring-orm-jpa-hibernate5-v2")
+    implementation("ec.com.kruger:fwk-utilitario-spring-service-jpa-v2")
+    implementation("ec.com.kruger:fwk-security-client-v4")
+    
+    implementation("ec.com.kruger:fwk-ss-api-v2")
+    implementation("ec.com.kruger:fwk-ftp-cliente-v2")
+    implementation("ec.com.kruger:fwk-sftp-jsch-v2")
+    
+    implementation 'ec.com.kruger:fwk-log-util-v2'
+
+    /***************** LIBS EXTERNAL *****************/
+    implementation('org.springframework.data:spring-data-jpa')
+
+    /************** JAKARTA ************/
+    implementation 'jakarta.persistence:jakarta.persistence-api'
+
+    /************** LIBS SPRINGBOOT ************/
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.data:spring-data-commons'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'ec.com.kruger:fwk-utilitario-spring-vo-v2'
+
+    implementation 'org.apache.commons:commons-lang3'
+    
+
+    //-------------------------TESTS-------------------------
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params'
+    testImplementation 'org.springframework.boot:spring-boot-test-autoconfigure'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'com.zaxxer:HikariCP'
+    testImplementation 'org.springframework:spring-test'
+    testImplementation 'com.h2database:h2'
+    testImplementation("org.mockito:mockito-core")
+    testImplementation 'net.datafaker:datafaker'
+    testImplementation 'ec.com.kruger:fwk-utilitario-spring-boot-test-v2'
+
+    //-------------------------INTEGRATION TEST-----------------------
+    integrationTestCompileOnly 'org.projectlombok:lombok'
+    integrationTestAnnotationProcessor 'org.projectlombok:lombok'
+    integrationTestImplementation 'org.springframework:spring-test'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-test-autoconfigure'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+    integrationTestImplementation 'com.zaxxer:HikariCP'
+    integrationTestImplementation 'com.h2database:h2'
+    integrationTestImplementation 'ec.com.kruger:fwk-utilitario-spring-boot-test-v2'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-jdbc'
+}

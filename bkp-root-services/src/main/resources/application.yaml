@@ -1,0 +1,60 @@
+---
+server:
+  port: 8080
+  servlet:
+    context-path: /bkpServices
+logging:
+  level:
+    org.hibernate.orm.connections.pooling: WARN
+---
+spring:
+  application:
+    name: bkp-root-services
+info:
+  app:
+    version: ${project.version}
+    description: "Proyecto base"
+---
+management:
+  endpoints:
+    web:
+      exposure:
+        include: info,health
+---
+jwt:
+  auth:
+    converter:
+      attribute-name: preferred_username
+---
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: true
+    urls-primary-name: V1_API
+    validatorUrl: none
+  show-actuator: true
+
+---
+spring:
+  config:
+    activate:
+      on-profile: CONSOLA
+bkp:
+  catalog:
+    local-auth-disabled: false
+    local-keycloak-enabled: true
+    keycloak-issuer-uri: http://localhost:8082/realms/booking
+    keycloak-client-id: angular-client
+    keycloak-audience: ${BKP_KEYCLOAK_AUDIENCE:}
+    local-company-code: 1
+    local-user-id: local-dev
+
+---
+sftp:
+  host: ${SFTP_HOST}
+  port: ${SFTP_PORT:22}
+  user: ${SFTP_USER}
+  private_key: ${SFTP_PRIVATE_KEY}
+  pool_size: ${SFTP_POOL_SIZE:20}
+  session_wait_timeout_ms: ${SFTP_SESSION_WAIT_TIMEOUT_MS:60000}
+  connect_timeout_ms: ${SFTP_CONNECT_TIMEOUT_MS:10000}
+

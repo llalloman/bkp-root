@@ -1,0 +1,88 @@
+apply from: "${serverCodeUrl}docker-ws.gradle?raw"
+apply from: "${serverCodeUrl}test.gradle?raw"
+
+springBoot {
+    buildInfo()
+}
+
+// Isolate the bootstrap entry point and persistence unit from the running service.
+sourceSets {
+    schemaBootstrap {
+        java.srcDir 'src/schema-bootstrap/java'
+        resources.srcDir 'src/schema-bootstrap/resources'
+        compileClasspath += sourceSets.main.runtimeClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+
+// Explicit bootstrap for an empty local catalog database; it is not part of bootRun.
+tasks.register('createSsbkptSchema', JavaExec) {
+    dependsOn classes, schemaBootstrapClasses
+    classpath = sourceSets.schemaBootstrap.runtimeClasspath
+    mainClass = 'ec.com.smx.bkp.bootstrap.SsbkptSchemaInitializer'
+}
+
+dependencies {
+    //-------------------------MODULES-----------------------
+    api project(":bkp-root-core")
+
+    //-------------------------SPRING-BOOT-------------------
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.data:spring-data-commons'
+    runtimeOnly('org.springframework.boot:spring-boot-starter-tomcat')
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.security:spring-security-oauth2-resource-server'
+    implementation 'org.springframework.security:spring-security-oauth2-jose'
+    implementation "org.springframework.restdocs:spring-restdocs-core"
+
+    /************** LIBS KRUGER ************/
+    implementation("ec.com.kruger:fwk-utilitario-security-sso-spring-boot-3")
+    implementation("ec.com.kruger:fwk-utilitario-spring-ws-spring6-v2")
+    implementation("ec.com.kruger:fwk-utilitario-spring-service-jpa-v2")
+    
+    implementation("ec.com.kruger:fwk-ss-api-v2")
+    
+    implementation("ec.com.kruger:fwk-utilitario-validation-v2")
+    implementation("ec.com.kruger:fwk-utilitario-spring-orm-v2")
+    implementation("ec.com.kruger:fwk-security-client-v4")
+    implementation("ec.com.kruger:fwk-utilitario-spring-vo-v2")
+
+    //-------------------------SWAGGER-----------------------
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui'
+
+    /************** LOMBOK ************/
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    //-------------------------DB2---------------------------
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'net.sf.jt400:jt400'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    //-------------------------TESTS-------------------------
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testImplementation 'net.datafaker:datafaker'
+    testImplementation 'org.mockito:mockito-core'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'ec.com.kruger:fwk-utilitario-spring-ws-spring6-test-v2'
+    testImplementation 'ec.com.kruger:fwk-utilitario-spring-boot-test-v2'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+
+    //-------------------------INTEGRATION TEST-----------------------
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    integrationTestImplementation 'com.h2database:h2'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-test-autoconfigure'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    integrationTestImplementation 'ec.com.kruger:fwk-utilitario-spring-boot-test-v2'
+    integrationTestImplementation 'com.zaxxer:HikariCP'
+    integrationTestImplementation 'com.h2database:h2'
+}

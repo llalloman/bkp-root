@@ -1,0 +1,61 @@
+ext {
+    bomVersion = 'latest'
+    groupBase = 'ec.com.smx.bkp'
+    baseVersion = '2.0.0' + (project.hasProperty('versionSuffix') ? project.versionSuffix : '-SNAPSHOT')
+}
+
+buildscript {
+
+    //Apply URL and Repository Variables
+    apply from: "https://bitbucket.org/corporacionfavorita/dev-backend-scripts/raw/HEAD/java25/repository-config.gradle"
+
+    repositories repos
+    //Apply plugins versions
+    apply from: "${serverCodeUrl}versions.gradle"
+
+    dependencies {
+        classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+        classpath "io.spring.gradle:dependency-management-plugin:${dependenciesManagementPluginVersion}"
+        classpath "org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:${sonarqubeGradlePluginVersion}"
+        classpath "org.owasp:dependency-check-gradle:${gradleOwaspDependencyCheckVersion}"
+        classpath("com.diffplug.gradle:goomph:${diffplugEclipseAptVersion}")
+        
+    }
+}
+
+//Apply sonarqube
+apply from: "${serverCodeUrl}sonarqube.gradle"
+//Apply jenkins
+apply from: "${serverCodeUrl}jenkinsTasks.gradle"
+//Apply changelog
+apply from: "${serverUrlChangelogConfig}release.gradle"
+//Apply git hooks
+apply from: "${serverUrlChangelogConfig}install-githooks.gradle"
+
+subprojects {
+    repositories repos
+    //Apply all common settings and plugins to all subprojects
+    apply from: "${serverCodeUrl}projects.gradle"
+    apply from: "${serverCodeUrl}integration-test.gradle?raw"
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'application'
+    apply from: "${serverCodeUrl}jacoco.gradle"
+    application { mainClass = 'ec.com.smx.bkp.BkpRootSpringBootApplication' }
+
+    dependencies {
+        developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    }
+    dependencyManagement {
+        dependencies {}
+        imports {
+            mavenBom "ec.com.smx.base:smx-platform-bom-java-25:${bomVersion}"
+        }
+        apply from: project.rootDir.toString() + '/bomOverride.gradle'
+    }
+    
+}
+
+allprojects {
+    group = "${groupBase}"
+    version = "${baseVersion}"
+}
